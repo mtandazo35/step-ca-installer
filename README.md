@@ -12,6 +12,40 @@ La CA emite de dos formas:
 
 Los clientes confían en los certificados en cuanto se instala la raíz (`root_ca.crt`).
 
+## ¿Este repo o certificado-comodin?
+
+| Caso | Repo |
+|---|---|
+| **IP privada sin dominio** (`https://10.0.0.10`) o nombres internos (`nas.lan`) | **este** (CA propia; hay que instalar la raíz en los equipos) |
+| Dominio propio, con IP privada o pública | [certificado-comodin](https://github.com/mtandazo35/certificado-comodin): comodín de Let's Encrypt por DNS-01, sin instalar nada en los equipos |
+| IP **pública** sin dominio | [certificado-comodin](https://github.com/mtandazo35/certificado-comodin) (`ip.sh`): Let's Encrypt, certificados de ~6 días |
+
+Con un dominio disponible, Let's Encrypt suele ser más cómodo: los equipos ya confían en él. Esta CA
+es para lo que Let's Encrypt no puede firmar.
+
+## ⚡ Instalación rápida (one-liner)
+
+Una línea por modo, **como root** (`sudo -i` antes). Cada línea descarga el script en `/root` y lo
+ejecuta. No se usa `curl | bash` porque los scripts instalan paquetes y hacen preguntas: un
+comando que lee la entrada estándar se comería el resto del script.
+
+```bash
+# Guiada (recomendada): explica cada paso y pregunta IP, dominio, puerto y días
+cd /root && curl -fsSLO https://raw.githubusercontent.com/mtandazo35/step-ca-installer/main/setup.sh && bash setup.sh
+
+# Directa, sin preguntas, con dominio interno (CA en ca.int.ejemplo.com, firma *.int.ejemplo.com e IPs privadas)
+cd /root && curl -fsSLO https://raw.githubusercontent.com/mtandazo35/step-ca-installer/main/install.sh && bash install.sh int.ejemplo.com
+
+# Directa, sin preguntas, sin dominio: solo IPs privadas
+cd /root && curl -fsSLO https://raw.githubusercontent.com/mtandazo35/step-ca-installer/main/install.sh && bash install.sh
+
+# Actualizar step-ca (con respaldo y vuelta atrás si la CA no responde)
+cd /root && curl -fsSLO https://raw.githubusercontent.com/mtandazo35/step-ca-installer/main/actualizar.sh && bash actualizar.sh
+```
+
+Con la CA ya instalada, la línea de la guiada abre el **menú**: emitir otro certificado, DNS,
+equipos, respaldo, firewall y actualizar.
+
 ## Instalación guiada (recomendada)
 
 Como root, en `/root`:
